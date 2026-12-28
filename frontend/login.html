@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập — Campus Lost & Found</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3344'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23f6f1e8' font-size='16' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="login">
+  <header class="topbar">
+    <a class="brand" href="/index.html">Campus Lost & Found</a>
+    <nav id="nav" class="nav"></nav>
+  </header>
+  <main class="wrap">
+    <form id="auth-form" class="auth-card stack">
+      <p class="eyebrow">User Service</p>
+      <h1>Đăng nhập</h1>
+      <p class="lede">Dùng tên đăng nhập hoặc email. Tài khoản quản trị mẫu: admin / admin123.</p>
+      <p id="alert" class="alert" hidden></p>
+      <div class="field">
+        <label for="username">Tên đăng nhập hoặc email</label>
+        <input id="username" name="username" required maxlength="255" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" required minlength="6" maxlength="128" autocomplete="current-password">
+      </div>
+      <button class="primary" type="submit">Đăng nhập</button>
+      <p class="quiet">Chưa có tài khoản? <a href="/register.html">Đăng ký</a></p>
+    </form>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

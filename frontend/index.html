@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng tin — Campus Lost & Found</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3344'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23f6f1e8' font-size='16' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/index.html">Campus Lost & Found</a>
+    <nav id="nav" class="nav"></nav>
+  </header>
+  <main class="wrap">
+    <section class="page-head">
+      <p class="eyebrow">Khuôn viên trường</p>
+      <h1>Đồ mất và đồ nhặt được</h1>
+      <p class="lede">Đăng tin, gửi yêu cầu nhận lại, rồi người đăng tin duyệt. Khi yêu cầu được chấp nhận, tin chuyển sang đã xử lý.</p>
+    </section>
+    <form id="filters" class="filters">
+      <div class="field">
+        <label for="keyword">Từ khóa</label>
+        <input id="keyword" name="keyword" maxlength="120" placeholder="ví, thẻ, chìa khóa">
+      </div>
+      <div class="field">
+        <label for="type">Loại</label>
+        <select id="type" name="type">
+          <option value="">Tất cả</option>
+          <option value="LOST">Đồ bị mất</option>
+          <option value="FOUND">Đồ nhặt được</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="status">Trạng thái</label>
+        <select id="status" name="status">
+          <option value="">Tất cả</option>
+          <option value="OPEN">Đang mở</option>
+          <option value="RESOLVED">Đã xử lý</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">Danh mục</label>
+        <select id="category" name="category">
+          <option value="">Tất cả</option>
+          <option value="Electronics">Điện tử</option>
+          <option value="Documents">Giấy tờ</option>
+          <option value="Keys">Chìa khóa</option>
+          <option value="Wallet">Ví</option>
+          <option value="Clothing">Quần áo</option>
+          <option value="Bag">Túi / balo</option>
+          <option value="Books">Sách</option>
+          <option value="ID Card">Thẻ</option>
+          <option value="Other">Khác</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="location">Địa điểm</label>
+        <input id="location" name="location" maxlength="120" placeholder="thư viện, căn tin">
+      </div>
+      <div class="actions">
+        <button class="primary" type="submit">Lọc</button>
+        <button class="ghost" id="mine-btn" type="button">Tin của tôi</button>
+      </div>
+    </form>
+    <p id="alert" class="alert" hidden></p>
+    <div id="list" class="cards"></div>
+  </main>
+  <footer class="footer">User Service · Item Service · Claim Service — mỗi service một database, nói chuyện qua REST.</footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

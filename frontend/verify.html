@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xác thực OTP — Campus Lost & Found</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3344'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23f6f1e8' font-size='16' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="verify">
+  <header class="topbar">
+    <a class="brand" href="/index.html">Campus Lost & Found</a>
+    <nav id="nav" class="nav"></nav>
+  </header>
+  <main class="wrap">
+    <form id="auth-form" class="auth-card stack">
+      <p class="eyebrow">User Service</p>
+      <h1>Nhập mã OTP</h1>
+      <p class="lede">Mã 6 số đã gửi vào Gmail của bạn. Mã hết hạn sau 5 phút. Nhập đúng thì mới đăng nhập được.</p>
+      <p id="demo-code" class="quiet"></p>
+      <p id="alert" class="alert" hidden></p>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required maxlength="255">
+      </div>
+      <div class="field">
+        <label for="otp">Mã 6 số</label>
+        <input id="otp" name="otp" required minlength="6" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code">
+      </div>
+      <button class="primary" type="submit">Xác thực</button>
+      <p class="quiet">Sai hoặc hết hạn? <button id="resend" type="button">Gửi mã mới</button></p>
+    </form>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const email = params.get("email") || sessionStorage.getItem("lf_otp_email") || "";
+    document.getElementById("email").value = email;
+    const code = sessionStorage.getItem("lf_otp_code");
+    if (code) {
+      document.getElementById("demo-code").textContent = "Mã demo: " + code;
+      document.getElementById("otp").value = code;
+    }
+    document.getElementById("resend").addEventListener("click", async () => {
+      const box = document.getElementById("alert");
+      try {
+        const again = await api.resendOtp({ email: document.getElementById("email").value });
+        if (again.demo_otp) {
+          sessionStorage.setItem("lf_otp_code", again.demo_otp);
+          document.getElementById("demo-code").textContent = "Mã demo: " + again.demo_otp;
+          document.getElementById("otp").value = again.demo_otp;
+          showAlert(box, "Đã cấp mã mới. Mã cũ không còn dùng được.", "ok");
+        } else {
+          sessionStorage.removeItem("lf_otp_code");
+          document.getElementById("demo-code").textContent = "";
+          document.getElementById("otp").value = "";
+          showAlert(box, "Đã gửi mã mới vào Gmail. Mã cũ không còn dùng được.", "ok");
+        }
+      } catch (error) {
+        showAlert(box, error.message);
+      }
+    });
+  </script>
+</body>
+</html>

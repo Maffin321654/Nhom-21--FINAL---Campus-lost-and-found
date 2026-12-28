@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng tin — Campus Lost & Found</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3344'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23f6f1e8' font-size='16' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/index.html">Campus Lost & Found</a>
+    <nav id="nav" class="nav"></nav>
+  </header>
+  <main class="wrap">
+    <form id="item-form" class="panel stack" style="max-width:640px">
+      <p class="eyebrow">Item Service</p>
+      <h1 id="page-title">Đăng tin</h1>
+      <p class="lede" id="page-lede"></p>
+      <p id="alert" class="alert" hidden></p>
+      <input id="item-type" type="hidden" name="type" value="LOST">
+      <div class="field">
+        <label for="title">Tiêu đề</label>
+        <input id="title" name="title" required minlength="3" maxlength="120">
+      </div>
+      <div class="field">
+        <label for="category">Danh mục</label>
+        <select id="category" name="category" required></select>
+      </div>
+      <div class="field">
+        <label for="location">Địa điểm trong trường</label>
+        <input id="location" name="location" required minlength="2" maxlength="120" placeholder="Thư viện, tầng 2">
+      </div>
+      <div class="field">
+        <label for="event-date">Ngày mất hoặc ngày nhặt được</label>
+        <input id="event-date" name="event_date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="description">Mô tả</label>
+        <textarea id="description" name="description" required minlength="5" maxlength="2000"></textarea>
+      </div>
+      <div class="row-actions">
+        <button class="primary" type="submit">Đăng tin</button>
+        <a class="button ghost" href="/index.html">Hủy</a>
+      </div>
+    </form>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/create.js"></script>
+</body>
+</html>
